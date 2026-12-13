@@ -81,7 +81,7 @@ with col_left:
         'lon': [75.7139, 75.7139, 78.6569, 77.1025, 71.1924]
     })
     
-    # Updated to scatter_map for newer Plotly versions
+    # Updated map function to scatter_map
     fig_map = px.scatter_map(
         sample_geo, lat="lat", lon="lon", size="Value", color="Value",
         hover_name="State", zoom=3, map_style="carto-positron",
