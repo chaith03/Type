@@ -14,15 +14,12 @@ st.markdown("Interactive Geo-Visualization Dashboard for Analyzing PhonePe Trans
 # ---------------------------------------------------------
 @st.cache_data
 def load_data():
-    # Path to your data folder
     data_path = os.path.join("..", "data")
-    
-    # Example placeholder structure - replace/adjust CSV file names based on your data files
     try:
         df_trans = pd.read_csv(os.path.join(data_path, "aggregated_transaction.csv"))
         df_user = pd.read_csv(os.path.join(data_path, "aggregated_user.csv"))
         return df_trans, df_user
-    except Exception as e:
+    except Exception:
         st.warning("Please ensure your dataset CSV files are placed in the 'data/' folder.")
         return None, None
 
@@ -33,7 +30,6 @@ df_trans, df_user = load_data()
 # ---------------------------------------------------------
 st.sidebar.header("🎛️ Filter Options (10 Dropdowns)")
 
-# Dummy/Default fallback options if data files are not loaded yet
 years = [2018, 2019, 2020, 2021, 2022, 2023]
 quarters = ["Q1", "Q2", "Q3", "Q4"]
 states = ["All", "Karnataka", "Maharashtra", "Tamil Nadu", "Delhi", "Gujarat", "Uttar Pradesh"]
@@ -45,7 +41,6 @@ user_brands = ["All", "Xiaomi", "Samsung", "Vivo", "Oppo", "Realme", "Apple"]
 growth_metrics = ["Absolute Numbers", "YoY Growth (%)"]
 chart_styles = ["Bar Chart", "Line Chart", "Pie Chart"]
 
-# Filter Dropdowns
 selected_year = st.sidebar.selectbox("1. Select Year", years)
 selected_quarter = st.sidebar.selectbox("2. Select Quarter", quarters)
 selected_state = st.sidebar.selectbox("3. Select State", states)
@@ -79,16 +74,17 @@ col_left, col_right = st.columns([6, 4])
 
 with col_left:
     st.subheader(f"🗺️ State-wise Geo-Distribution ({selected_year} - {selected_quarter})")
-    # Sample Geo Data Plot
     sample_geo = pd.DataFrame({
         'State': ['Karnataka', 'Maharashtra', 'Tamil Nadu', 'Delhi', 'Gujarat'],
         'Value': [50000, 75000, 42000, 60000, 38000],
         'lat': [15.3173, 19.7515, 11.1271, 28.7041, 22.2587],
         'lon': [75.7139, 75.7139, 78.6569, 77.1025, 71.1924]
     })
-    fig_map = px.scatter_mapbox(
+    
+    # Updated to scatter_map for newer Plotly versions
+    fig_map = px.scatter_map(
         sample_geo, lat="lat", lon="lon", size="Value", color="Value",
-        hover_name="State", zoom=3, mapbox_style="carto-positron",
+        hover_name="State", zoom=3, map_style="carto-positron",
         title="Transaction Heatmap Across States"
     )
     st.plotly_chart(fig_map, use_container_width=True)
